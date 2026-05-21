@@ -3,7 +3,6 @@ const path = require('path');
 const session = require('express-session');
 const userController = require('./controllers/userController');
 const cartController = require('./controllers/cartController');
-const productModel = require('./models/productModel');
 const app = express();
 const port = 3000;
 

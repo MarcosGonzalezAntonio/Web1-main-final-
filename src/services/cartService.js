@@ -47,12 +47,20 @@ const updateQuantity = (cart, productId, action) => {
 
 const clearCart = () => [];
 
+const getProduct = (productId) => {
+    return productService.findById(productId);
+};
+
+const productExists = (productId) => {
+    return Boolean(getProduct(productId));
+};
+
 const getCartProducts = (cart) => {
     const normalized = normalizeCart(cart);
 
     return normalized
         .map(item => {
-            const product = productService.findById(item.productId);
+            const product = getProduct(item.productId);
             if (!product) return null;
 
             return {
@@ -76,5 +84,7 @@ module.exports = {
     updateQuantity,
     clearCart,
     getCartProducts,
-    calculateTotal
+    calculateTotal,
+    getProduct,
+    productExists
 };

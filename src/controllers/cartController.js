@@ -1,4 +1,3 @@
-const productService = require('../services/productService');
 const cartService = require('../services/cartService');
 const normalizeId = require('../utils/normalizeId');
 
@@ -16,16 +15,16 @@ const cartController = {
     },
 
     add: (req, res) => {
-        const productId = normalizeId(req.body.productId || req.params.id);
-        if (!productId) {
+        const { id: productId, valid, exists } = normalizeId(req.body.productId || req.params.id);
+        if (!valid) {
             return res.status(400).send('ID inválido');
         }
 
-        const product = productService.findById(productId);
-        if (!product) {
+        if (!exists) {
             return res.status(404).render('not-found', { title: 'Producto no encontrado' });
         }
 
+        const product = cartService.getProduct(productId);
         if (product.stock === 0) {
             return res.redirect('/products/' + productId);
         }
@@ -35,13 +34,12 @@ const cartController = {
     },
 
     update: (req, res) => {
-        const productId = normalizeId(req.body.productId);
-        if (!productId) {
+        const { id: productId, valid, exists } = normalizeId(req.body.productId);
+        if (!valid) {
             return res.status(400).send('ID inválido');
         }
 
-        const product = productService.findById(productId);
-        if (!product) {
+        if (!exists) {
             return res.status(404).render('not-found', { title: 'Producto no encontrado' });
         }
 
@@ -51,13 +49,12 @@ const cartController = {
     },
 
     remove: (req, res) => {
-        const productId = normalizeId(req.body.productId);
-        if (!productId) {
+        const { id: productId, valid, exists } = normalizeId(req.body.productId);
+        if (!valid) {
             return res.status(400).send('ID inválido');
         }
 
-        const product = productService.findById(productId);
-        if (!product) {
+        if (!exists) {
             return res.status(404).render('not-found', { title: 'Producto no encontrado' });
         }
 

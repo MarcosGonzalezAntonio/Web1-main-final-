@@ -3,15 +3,16 @@ const normalizeId = require('../utils/normalizeId');
 
 const productController = {
     showDetail: (req, res) => {
-        const productId = normalizeId(req.params.id);
-        if (!productId) {
+        const { id: productId, valid, exists } = normalizeId(req.params.id);
+        if (!valid) {
             return res.status(400).send('ID inválido');
         }
 
-        const product = productService.findById(productId);
-        if (!product) {
+        if (!exists) {
             return res.status(404).render('not-found', { title: 'Producto no encontrado' });
         }
+
+        const product = productService.findById(productId);
 
         // Productos relacionados (misma categoría, excluyendo el actual)
         let relatedProducts = productService.findByCategory(product.category)
